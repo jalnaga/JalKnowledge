@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jalknowledge"
+version = "0.2.0"
+requires-python = ">=3.11"
+license = "MIT"
+
+[project.scripts]
+jalknowledge = "jalknowledge.__main__:main"
+
+[tool.setuptools]
+packages = ["jalknowledge"]

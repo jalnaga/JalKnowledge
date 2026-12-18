@@ -1,8 +1,28 @@
-# JalKnowledge 0.1.0
+# JalKnowledge 0.2.0
 
 JalKnowledge는 프로젝트의 경험과 중앙의 공통 원칙을 Git에서 읽고 정류하는 지식 관리 프레임워크입니다. Markdown 원본과 근거는 일반 체크아웃에서 열 수 있습니다.
 
-## 설치와 사용
+## 지식 CLI 0.2.0
+
+Python 3.11 이상에서 소스 루트의 `uv tool install .`로 설치합니다. 검색과 진단에는 PATH에 JalSearch 0.2.0 이상이 필요합니다. 아래 명령은 각각 지정한 저장소 루트에서 실행합니다.
+
+```powershell
+jalknowledge --root ../Wiki init-central --repository https://github.com/example/Wiki --knowledge docs/knowledge
+jalknowledge init
+jalknowledge link ../Wiki
+jalknowledge doctor
+jalsearch search "selection"
+jalknowledge unlink
+```
+
+`init --knowledge 상대경로`는 기존 폴더를 재사용합니다. 기본값은 knowledge입니다. 공유할 설정은 .jal-knowledge/config.toml에 저장합니다. 중앙의 HTTPS 식별자와 실제 체크아웃의 대응은 사용자 홈의 .jal-knowledge/locations.json에 기록합니다. JAL_KNOWLEDGE_HOME으로 사용자 설정 폴더를 바꿀 수 있습니다. 같은 식별자로 다시 등록하면 이 사용자의 모든 연결이 새 위치를 사용합니다. 다른 PC에서는 중앙을 준비하고 link를 다시 실행합니다. unlink는 현재 프로젝트의 연결을 해제합니다.
+
+### 0.6 계열에서 이관
+
+깨끗한 Git 작업 트리에서 `jalknowledge migrate`로 목록을 확인하고 `jalknowledge migrate --apply`로 적용합니다. 중앙에서는 두 명령에 `--repository https://github.com/example/Wiki`를 추가합니다. 중앙을 먼저 준비한 뒤 프로젝트에서 doctor를 실행해 실제 검색을 확인합니다. 기존 .ai_planning/knowledge 자료는 제자리에서 사용하고 등록 원문은 .jal-knowledge/legacy에 보존합니다. 배포본과 일치하는 지침, 해시를 검증한 스냅샷과 구형 실행기만 정리합니다. 미지원 지침 또는 변경된 실행기가 발견되면 차이를 검토하세요. Git 변경 내역에서 프로젝트 고유 규칙과 보존 자료를 확인하고 커밋합니다.
+
+
+## 스킬 설치와 사용
 
 공개 저장소를 가져옵니다. Git이 없다면 [공개 저장소](https://github.com/jalnaga/JalKnowledge)에서 ZIP을 받아 풀고 그 경로를 사용하세요.
 
